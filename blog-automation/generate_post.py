@@ -39,6 +39,7 @@ INDEX_PATH = os.path.join(REPO_ROOT, "index.html")
 
 UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY")
 # Bezpieczny fallback, gdy nie ma klucza Unsplash — podmienisz przy review.
+MIN_WORDS = 1200  # krótszy wpis = prawie na pewno ucięty
 FALLBACK_HERO = "https://images.unsplash.com/photo-1517836357463-d25dfeac3438"
 
 # Instrukcja formatu wyjścia doklejana do style guide jako system prompt.
@@ -182,7 +183,7 @@ def generate_article(topic: dict) -> dict:
 
     response = client.messages.create(
         model=MODEL,
-        max_tokens=8000,
+        max_tokens=16000,
         system=system,
         messages=[{"role": "user", "content": user}],
         tools=[{
@@ -199,7 +200,20 @@ def generate_article(topic: dict) -> dict:
         block.text for block in response.content if block.type == "text"
     ).strip()
 
+    # Ucięta odpowiedź (limit tokenów) = niepełny wpis. Przerywamy zamiast
+    # otwierać PR z tekstem urwanym w pół zdania (tak było z #18 i #19).
+    if response.stop_reason != "end_turn":
+        raise RuntimeError(
+            f"Model nie dokończył odpowiedzi (stop_reason={response.stop_reason}). "
+            "Wpis byłby ucięty – nie tworzę PR-a."
+        )
+
     article = parse_output(raw)
+    words = len(re.sub(r"<[^>]+>", " ", article["content_html"]).split())
+    if words < MIN_WORDS:
+        raise RuntimeError(
+            f"Wpis ma tylko {words} słów (minimum {MIN_WORDS}) – prawdopodobnie ucięty. Nie tworzę PR-a."
+        )
     article["sources"] = extract_sources(response)
     return article
 

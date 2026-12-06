@@ -116,7 +116,7 @@ def cover():
     return f'''<div class="page"><div class="dark cover">
   <div class="brand"><i></i>Eryk Jóskowski · Trener personalny</div><div class="rule"></div>
   <h1>Rozgrzewki<br><em>przed treningiem</em><br>siłowym</h1>
-  <p class="lead">{NDAY} gotowych zestawów pod Twój dzień treningowy – góra, dół, FBW, push i pull – oraz osobny rozdział na sytuacje problemowe i dni, gdy brakuje czasu. Każdy zestaw według protokołu RAMP, 8–15 minut, z filmem do każdego ćwiczenia.</p>
+  <p class="lead">{NDAY} gotowych zestawów pod Twój dzień treningowy – góra, dół, FBW, push i pull – oraz szybki rozdział Ekspres na dni, gdy brakuje czasu. Każdy zestaw według protokołu RAMP, 8–15 minut, z filmem do każdego ćwiczenia.</p>
   <div class="chips"><span class="chip">Góra · Dół · FBW</span><span class="chip">Push · Pull</span><span class="chip">8–15 min</span></div>
   <div class="ramp-big" style="grid-template-columns:repeat(3,1fr)">{tiles}</div>
 </div></div>'''
@@ -137,14 +137,14 @@ def intro():
       <tr><td class="c">5</td><td>ok. 85–90% × 1–2</td><td>–</td></tr></table>
     <p style="margin-top:6px;color:var(--grey)">„Wersja rozszerzona” (ciężkie dni siły) = wszystkie 5 serii z lewej kolumny, przed bardzo ciężkimi seriami jeszcze 1 × 1 na ok. 90–95%.</p></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
-    <div class="card"><div class="eyebrow">Jak wybrać zestaw</div><ul class="dots"><li>Otwórz rozdział z dzisiejszym dniem treningowym: <b>góra, dół, FBW, push albo pull</b>.</li><li>Wybierz dowolny zestaw z tego rozdziału – każdy pasuje. Możesz je zmieniać z treningu na trening.</li><li>Mało czasu? Rozdział <b>Ekspres</b>. Rozdział <b>Problemy</b> – tylko gdy ustalimy to razem.</li></ul></div>
+    <div class="card"><div class="eyebrow">Jak wybrać zestaw</div><ul class="dots"><li>Otwórz rozdział z dzisiejszym dniem treningowym: <b>góra, dół, FBW, push albo pull</b>.</li><li>Wybierz dowolny zestaw z tego rozdziału – każdy pasuje. Możesz je zmieniać z treningu na trening.</li><li>Mało czasu? Wybierz zestaw z rozdziału <b>Ekspres</b>.</li></ul></div>
     <div class="card"><div class="eyebrow">Zasady</div><ul class="dots">
       <li>Ćwiczenia robisz po kolei, bez długich przerw.</li>
       <li>Kolejność jest ułożona tak, żeby nie wstawać i kłaść się co chwilę.</li>
       <li>Filmy otwierasz, klikając <b>▶ Wideo</b>.</li>
       <li>Rozgrzewka ma rozgrzać, a nie zmęczyć.</li></ul></div>
   </div>
-  <div class="card warn"><div class="eyebrow">Uwaga</div><p style="margin-top:5px">Ćwiczenia mają być bez bólu. Kłucie, drętwienie lub ból w stawie – przerwij i daj mi znać. Sprzęt: wolne ciężary, guma oporowa, mini-band, wałek i własna masa ciała.</p></div>
+  <div class="card warn"><div class="eyebrow">Uwaga</div><p style="margin-top:5px">Ćwiczenia mają być bez bólu. Kłucie, drętwienie lub ból w stawie – przerwij i daj mi znać. Sprzęt: hantle, kettlebell, piłka lekarska, guma oporowa, mini-band, wałek i własna masa ciała.</p></div>
 </div>{foot("2")}</div>'''
 
 

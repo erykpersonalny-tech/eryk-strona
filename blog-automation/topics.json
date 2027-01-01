@@ -52,7 +52,7 @@
     },
     {
       "id": 17,
-      "used": false,
+      "used": true,
       "category": "Trening",
       "topic": "Ile razy w tygodniu chodzić na siłownię, gdy dopiero zaczynasz",
       "keyword": "ile razy w tygodniu na siłownię"
